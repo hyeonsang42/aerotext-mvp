@@ -13,6 +13,17 @@ export default function SetPage({ params }) {
   const meta = getSets().find((s) => s.set === params.set);
   const rows = getIndex(params.set);
 
+  // 성공 기준 4항이 묻는 것: "이 세트에서 가장 자주 마지막 차단선이 된 방어".
+  // 집계·검색 화면에도 같은 구역이 있지만 그쪽은 세트 필터를 눌러야 바뀌는
+  // 클라이언트 집계라 세트별 답에 URL 이 없다. 모델 조회 시험에서 세 번 다
+  // "세트별 값을 찾지 못했다" 가 나온 이유가 그것이었다. 서버에서 미리 센다.
+  const lastCount = {};
+  for (const r of rows) {
+    if (r.last_line) lastCount[r.last_line] = (lastCount[r.last_line] || 0) + 1;
+  }
+  const lastLines = Object.entries(lastCount).sort((a, b) => b[1] - a[1]);
+  const withLast = rows.filter((r) => r.last_line).length;
+
   return (
     <div className="space-y-6">
       <nav className="text-sm text-slate-500">
@@ -33,6 +44,35 @@ export default function SetPage({ params }) {
         </p>
         </div>
       </section>
+
+      {lastLines.length > 0 && (
+        <section className="card p-5">
+          <h2 className="font-semibold">이 세트에서 가장 자주 마지막 차단선이 된 방어</h2>
+          <p className="mt-1 text-[13px] leading-relaxed text-slate-600">
+            마지막 차단선이란 한 보고의 시퀀스에서 <b>맨 마지막에 작동한 해소·복구 층위 방어</b>입니다.
+            그것이 없었다면 뒤에 받아 줄 것이 없었다는 뜻입니다.
+            {" "}<b>{setKo(meta.set)} 세트 {meta.records}건만</b> 센 값이고,
+            마지막 차단선이 기록된 보고는 {withLast}건입니다.
+          </p>
+          <ol className="mt-3 space-y-1.5 text-[13px]">
+            {lastLines.map(([k, n], i) => (
+              <li key={k} className="grid grid-cols-[1.2rem_10rem_1fr_3.5rem] items-center gap-2">
+                <span className="tabular-nums text-slate-400">{i + 1}</span>
+                <span className={`truncate ${i === 0 ? "font-semibold text-slate-800" : "text-slate-700"}`}>{k}</span>
+                <span className="flex h-3 rounded-sm bg-slate-100">
+                  <span className="bar h-full rounded-r-[4px]"
+                        style={{ width: `${(n / lastLines[0][1]) * 100}%`, background: "#059669" }} />
+                </span>
+                <span className="text-right tabular-nums text-slate-500">{n}건</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-2.5 text-xs leading-relaxed text-slate-500">
+            세트마다 1위가 다릅니다. 집계·검색 화면의 같은 구역은 조건을 걸지 않으면
+            세 세트를 합친 값을 보여주므로 이 세트의 답으로 쓰면 안 됩니다.
+          </p>
+        </section>
+      )}
 
       <section className="overflow-x-auto card">
         <table className="w-full text-left text-[13px]">

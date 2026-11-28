@@ -213,7 +213,21 @@ export default function Explorer({ rows, facets, layers }) {
         {lastLines.length > 0 && (
           <div className="card p-5">
             <h2 className="font-semibold">가장 자주 마지막 차단선이 된 방어</h2>
-            <p className="mt-1 text-[13px] text-slate-600">시퀀스에서 마지막으로 작동한 해소·복구 층위 방어입니다.</p>
+            {/* 범위를 밝힌다. 조건을 걸지 않으면 세 세트를 합친 값인데 그 사실이
+                적혀 있지 않아, 세트별 답으로 오해할 수 있었다. 모델 조회 시험에서
+                실제로 그 함정이 지적됐다. 세트별 답은 각 세트 페이지에 있다. */}
+            <p className="mt-1 text-[13px] leading-relaxed text-slate-600">
+              시퀀스에서 마지막으로 작동한 해소·복구 층위 방어입니다.{" "}
+              <b>
+                지금 범위는 {Object.keys(sel).length === 0 && !q.trim()
+                  ? `조건 없음 — 세 세트를 합친 ${rows.length}건`
+                  : `걸러낸 ${filtered.length}건`}
+                입니다.
+              </b>{" "}
+              {Object.keys(sel).length === 0 && !q.trim()
+                ? "세트별 답은 왼쪽에서 세트를 고르거나 각 세트 페이지에서 보십시오. 세트마다 1위가 다릅니다."
+                : "조건을 바꾸면 이 순위도 바뀝니다."}
+            </p>
             <ol className="mt-3 space-y-1.5 text-[13px]">
               {lastLines.map(([k, n], i) => (
                 <li key={k} className="grid grid-cols-[1.2rem_10rem_1fr_2.5rem] items-center gap-2">
