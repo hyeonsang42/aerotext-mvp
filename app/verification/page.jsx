@@ -7,7 +7,7 @@
    검증용의 일부에서만 쟀다. 그 사실을 적는 것이 이 화면의 목적이다.
    모든 값은 verification.json / scoring.json / generalization.json 에서 읽는다. */
 import { url } from "@/lib/path";
-import { getVerification, getScoring, getGeneralization, getBarriers } from "@/lib/data";
+import { getVerification, getScoring, getGeneralization, getBarriers, getSets } from "@/lib/data";
 import { setKo } from "@/lib/labels";
 
 export const metadata = { title: "검증 현황 — AeroText" };
@@ -50,6 +50,8 @@ export default function VerificationPage() {
   const r = v.reread;
   // 같은 보고가 두 세트에 들어가 저절로 생긴 재현성 쌍
   const cs = v.crossset?.pairs ? v.crossset : null;
+  // 조회 시험 항목이 가리킬 세트 페이지. 세트별 답이 그곳에 있다.
+  const sets = getSets();
   const hc = g?.holdout_coverage || [];
   const hcAvail = hc.reduce((n, x) => n + x.available, 0);
   const hcGot = hc.reduce((n, x) => n + x.extracted, 0);
@@ -132,15 +134,24 @@ export default function VerificationPage() {
 
         {v.usability && (
           <Row
-            state={v.usability.done ? "done" : "open"}
-            what="동료 3명 조회 시험 — 성공 기준 4항의 후반 조건"
-            href="/analysis/"
-            how={v.usability.done
-              ? "관찰을 마쳤습니다"
-              : `아직 하지 않았습니다. ${v.usability.what}`}
-            detail={v.usability.done ? null
-              : `${v.usability.note} 4항은 조건이 둘이고 앞쪽(근거 구절 연결 누락 0건)만 `
-                + `빌드가 기계로 강제합니다. 뒤쪽은 기계가 확인할 수 없으므로 충족으로 적지 않습니다.`}
+            state={v.usability.human_done ? "done" : v.usability.tested ? "partial" : "open"}
+            what="조회 시험 — 성공 기준 4항의 후반 조건"
+            href={`/set/${sets[0]?.set || "crm"}/`}
+            how={!v.usability.tested
+              ? `아직 하지 않았습니다. ${v.usability.what}`
+              : `서로 모르는 ${v.usability.respondent_kind} ${v.usability.asked}개 세션에 설명 없이 물어 `
+                + `${v.usability.correct}개가 답했습니다. 다만 응답자가 사람이 아니므로 `
+                + `기준 4항("동료 3명")은 충족되지 않습니다`}
+            detail={!v.usability.tested
+              ? "4항은 조건이 둘이고 앞쪽(근거 구절 연결 누락 0건)만 빌드가 기계로 강제합니다."
+              : [
+                  v.usability.first_round_failed
+                    ? `1회차에는 3명 중 0명이 답했습니다. 그 실패가 결함 ${v.usability.found_defects.length}개를 드러냈습니다 — `
+                      + v.usability.found_defects.join(" / ")
+                      + ". 둘을 고친 뒤 2회차에서 전원이 답했습니다."
+                    : null,
+                  v.usability.caution,
+                ].filter(Boolean).join(" ")}
           />
         )}
 
