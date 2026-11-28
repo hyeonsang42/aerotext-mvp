@@ -115,13 +115,19 @@ export default function VerificationPage() {
           what="뚫린 방어·발생 순서 — 이중 주석 (성공 기준 3항)"
           how={a.done
             ? "주석지 두 벌이 모여 Cohen's Kappa 를 계산했습니다"
-            : `아직 하지 않았습니다. 본인과 동료 1명이 표본 ${a.sample_n}건을 독립 주석해 Cohen's Kappa ${a.target_kappa} 이상이어야 합니다`}
+            : a.abandoned
+              ? `하지 않기로 했습니다 (${a.abandoned_on}). 본인과 동료 1명이 표본 ${a.sample_n}건을 독립 주석해 Cohen's Kappa ${a.target_kappa} 이상이어야 하는 기준입니다`
+              : `아직 하지 않았습니다. 본인과 동료 1명이 표본 ${a.sample_n}건을 독립 주석해 Cohen's Kappa ${a.target_kappa} 이상이어야 합니다`}
           detail={a.done ? null
-            : `준비는 끝나 있습니다 — 표본 ${a.sample_n}건(seed ${a.sample_seed}, 기준표 ${a.sample_rubric}), `
-              + `주석지 두 벌${a.sheets_ready ? " 작성됨" : " 없음"}, 동료용 빈 양식${a.blank_form_ready ? " 있음" : " 없음"}, `
-              + `안내문${a.guide_ready ? " 있음" : " 없음"}. 받은 답안 ${a.answers_in.length}벌. `
-              + `동료 한 사람의 답안이 들어오면 계산은 바로 돌아갑니다. `
-              + `그때까지 이 두 항목은 화면에서 "채점되지 않음" 으로 표시합니다.`}
+            : a.abandoned
+              ? `${a.abandoned_why} 대신 ${a.instead} `
+                + `준비물은 그대로 남겨 두었습니다 — 표본 ${a.sample_n}건(seed ${a.sample_seed}, 기준표 ${a.sample_rubric}), `
+                + `주석지 두 벌, 동료용 빈 양식, 안내문. 동료를 구하게 되면 원래 기준으로 되돌립니다. `
+                + `아래 재현성 두 자료가 그 대신 재는 값이며, 둘 다 목표 ${a.target_kappa} 에 못 미칩니다.`
+              : `준비는 끝나 있습니다 — 표본 ${a.sample_n}건(seed ${a.sample_seed}, 기준표 ${a.sample_rubric}), `
+                + `주석지 두 벌${a.sheets_ready ? " 작성됨" : " 없음"}, 동료용 빈 양식${a.blank_form_ready ? " 있음" : " 없음"}, `
+                + `안내문${a.guide_ready ? " 있음" : " 없음"}. 받은 답안 ${a.answers_in.length}벌. `
+                + `동료 한 사람의 답안이 들어오면 계산은 바로 돌아갑니다.`}
         />
 
         {v.translation && (
@@ -202,6 +208,59 @@ export default function VerificationPage() {
             적은 형태입니다. 일치 판정이 교집합 1개 이상이므로 더 적은 쪽도 맞을 수는 있지만,
             <b> 같은 방법을 두 번 돌려 얻는 숫자가 이만큼 흔들린다는 사실은 그대로 밝혀 둡니다.</b>
           </p>
+
+          {cs.kappa && (
+            <div className="mt-4 rounded-md border border-slate-300 bg-slate-50 px-4 py-3">
+              <h3 className="text-[13px] font-bold text-slate-800">
+                Cohen's Kappa — 두 재현성 자료를 나란히
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                <b>둘 다 사람 둘이 아니라 같은 방법을 두 번 돌린 것입니다.</b> 기준 3항이 요구하는
+                사람 사이 일치도가 아니라 그 상한입니다. 이 숫자를 이중 주석 결과로 인용하면 안 됩니다.
+              </p>
+              <div className="mt-3 overflow-x-auto">
+                <table className="w-full min-w-[28rem] text-left text-[13px]">
+                  <caption className="sr-only">두 재현성 자료의 Cohen's Kappa 비교</caption>
+                  <thead className="border-b border-slate-200 text-xs text-slate-500">
+                    <tr>
+                      <th scope="col" className="py-1.5 pr-4 font-medium">자료</th>
+                      <th scope="col" className="py-1.5 pr-4 text-right font-medium">표본</th>
+                      <th scope="col" className="py-1.5 pr-4 text-right font-medium">뚫림 유무 (이진)</th>
+                      <th scope="col" className="py-1.5 text-right font-medium">값별 (macro, 대표값)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {r && (
+                      <tr className="border-b border-slate-100">
+                        <td className="py-1.5 pr-4">같은 표본 다시 읽기</td>
+                        <td className="py-1.5 pr-4 text-right tabular-nums">{r.n}건</td>
+                        <td className="py-1.5 pr-4 text-right tabular-nums text-emerald-700">{r.binary_kappa}</td>
+                        <td className="py-1.5 text-right font-semibold tabular-nums text-rose-700">{r.macro_kappa}</td>
+                      </tr>
+                    )}
+                    <tr>
+                      <td className="py-1.5 pr-4">두 세트에 겹친 보고</td>
+                      <td className="py-1.5 pr-4 text-right tabular-nums">{cs.pairs}쌍</td>
+                      <td className={`py-1.5 pr-4 text-right tabular-nums ${cs.kappa.binary_breached >= cs.kappa.target ? "text-emerald-700" : "text-rose-700"}`}>
+                        {cs.kappa.binary_breached ?? "계산 불가"}
+                      </td>
+                      <td className="py-1.5 text-right font-semibold tabular-nums text-rose-700">
+                        {cs.kappa.macro_breached}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
+                읽는 법은 하나입니다. <b>무언가 뚫렸는지 아닌지는 목표 {cs.kappa.target} 를 넘지만
+                ({r?.binary_kappa}, {cs.kappa.binary_breached}), 뚫린 것이 어느 방어인지는 두 자료
+                모두 넘지 못합니다 ({r?.macro_kappa}, {cs.kappa.macro_breached}).</b> 성공 기준 3항의
+                대표값은 값별 지표이므로, 사람 둘로 쟀을 때도 넘기기 어려울 것으로 봅니다. 상한이
+                이 수준이면 사람 사이는 더 낮습니다. 표본이 {cs.pairs}쌍·{r?.n}건으로 작다는 점도
+                함께 읽어야 합니다.
+              </p>
+            </div>
+          )}
 
           {cs.barrier_instability?.length > 0 && (
             <div className="mt-5 rounded-md border border-rose-200 bg-rose-50 px-4 py-3">

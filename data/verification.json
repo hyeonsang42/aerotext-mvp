@@ -19,7 +19,11 @@
     "blank_form_ready": true,
     "guide_ready": true,
     "answers_in": [],
-    "done": false
+    "done": false,
+    "abandoned": true,
+    "abandoned_on": "2026-11-29",
+    "abandoned_why": "동료 1인을 구하지 못했다. 모델이 두 번째 주석자를 맡으면 라벨을 만든 쪽이 검증자를 겸하게 되어 검증이 성립하지 않는다.",
+    "instead": "같은 방법의 재현성 2종으로 상한을 재고, 사람 사이 일치도가 아니라는 점을 함께 적는다. 기준 문구는 문제정의서 v1.6 에서 고친다."
   },
   "reread": {
     "_설명": "방법 재현성. 성공 기준 3항의 이중 주석이 아니며 Kappa 로 보고하지 않는다.",
@@ -468,6 +472,14 @@
         "same": true
       }
     ],
+    "kappa": {
+      "_주의": "사람 둘이 아니라 같은 방법 두 번이다. 이중 주석 결과로 인용하면 안 된다.",
+      "binary_breached": 0.602,
+      "macro_breached": 0.526,
+      "macro_worked": 0.583,
+      "target": 0.6,
+      "meets_target": false
+    },
     "barrier_instability": [
       {
         "label_ko": "승무원 교차 확인",
@@ -540,13 +552,6 @@
         "unstable_rate": 100
       },
       {
-        "label_ko": "브리핑·사전 계획",
-        "one_side": 1,
-        "both": 1,
-        "observed": 2,
-        "unstable_rate": 50
-      },
-      {
         "label_ko": "정비 정기 점검",
         "one_side": 2,
         "both": 0,
@@ -554,11 +559,18 @@
         "unstable_rate": 100
       },
       {
-        "label_ko": "항공기 경고 장치",
+        "label_ko": "브리핑·사전 계획",
         "one_side": 1,
-        "both": 0,
+        "both": 1,
+        "observed": 2,
+        "unstable_rate": 50
+      },
+      {
+        "label_ko": "출발 전 점검",
+        "one_side": 0,
+        "both": 1,
         "observed": 1,
-        "unstable_rate": 100
+        "unstable_rate": 0
       },
       {
         "label_ko": "관제 감시·지시",
@@ -568,11 +580,11 @@
         "unstable_rate": 100
       },
       {
-        "label_ko": "출발 전 점검",
-        "one_side": 0,
-        "both": 1,
+        "label_ko": "항공기 경고 장치",
+        "one_side": 1,
+        "both": 0,
         "observed": 1,
-        "unstable_rate": 0
+        "unstable_rate": 100
       }
     ],
     "one_side_total": 51,
