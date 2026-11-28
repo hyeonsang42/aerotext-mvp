@@ -130,6 +130,20 @@ export default function VerificationPage() {
                 + `동료 한 사람의 답안이 들어오면 계산은 바로 돌아갑니다.`}
         />
 
+        {v.usability && (
+          <Row
+            state={v.usability.done ? "done" : "open"}
+            what="동료 3명 조회 시험 — 성공 기준 4항의 후반 조건"
+            href="/analysis/"
+            how={v.usability.done
+              ? "관찰을 마쳤습니다"
+              : `아직 하지 않았습니다. ${v.usability.what}`}
+            detail={v.usability.done ? null
+              : `${v.usability.note} 4항은 조건이 둘이고 앞쪽(근거 구절 연결 누락 0건)만 `
+                + `빌드가 기계로 강제합니다. 뒤쪽은 기계가 확인할 수 없으므로 충족으로 적지 않습니다.`}
+          />
+        )}
+
         {v.translation && (
           <Row
             state={v.translation.rate >= 100 ? "done" : "partial"}
