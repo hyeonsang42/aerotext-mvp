@@ -1,15 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { LAYER_BG } from "@/lib/layers";
 
 const ITEM_ORDER = ["threat", "detector", "barrier_worked", "barrier_breached", "response", "outcome"];
 
-const LAYER_DOT = {
-  예방: "bg-amber-400",
-  탐지: "bg-blue-400",
-  해소: "bg-indigo-400",
-  복구: "bg-emerald-400",
-};
+// 층위 점. 색과 순서는 lib/layers.js 한 곳에서만 정한다
+const LAYER_DOT = LAYER_BG;
 
 function Badge({ text }) {
   const style =

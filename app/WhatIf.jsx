@@ -2,9 +2,10 @@
 import { url } from "@/lib/path";
 
 import { useMemo, useState } from "react";
+import { LAYER_BG } from "@/lib/layers";
 
 const LAYER_DOT = {
-  예방: "bg-amber-400", 탐지: "bg-blue-400", 해소: "bg-indigo-400", 복구: "bg-emerald-400",
+  ...LAYER_BG,
 };
 
 /**
@@ -18,8 +19,11 @@ export default function WhatIf({ rows, layers }) {
   const solo = useMemo(() => {
     const m = {};
     for (const r of rows) {
-      if (r.worked.length !== 1) continue;
-      const b = r.worked[0];
+      // 고유 값으로 센다. r.worked 는 사건 목록이라 같은 방어가 두 번 작동하면
+      // 길이가 2가 되어, 그 방어가 유일하게 작동한 보고인데도 빠진다.
+      const only = [...new Set(r.worked)];
+      if (only.length !== 1) continue;
+      const b = only[0];
       (m[b] = m[b] || []).push(r);
     }
     return Object.entries(m)
@@ -79,7 +83,7 @@ export default function WhatIf({ rows, layers }) {
                     {x.label}
                   </span>
                   <span className="h-3 rounded-sm bg-slate-100">
-                    <span className="bar block h-full rounded-sm bg-indigo-400"
+                    <span className="bar block h-full rounded-sm bg-[#059669]"
                           style={{ width: `${(x.n / solo[0].n) * 100}%` }} />
                   </span>
                   <span className="text-right tabular-nums text-slate-500">{x.n}건</span>

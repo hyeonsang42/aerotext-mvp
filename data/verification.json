@@ -1,0 +1,581 @@
+{
+  "evidence": {
+    "items": 1308,
+    "missing": 0,
+    "enforced": "빌드가 0개가 아니면 중단한다 (FR-03 완료조건)"
+  },
+  "translation": {
+    "items": 1308,
+    "done": 1095,
+    "reports": 150,
+    "rate": 84
+  },
+  "annotation": {
+    "sample_n": 30,
+    "target_kappa": 0.6,
+    "sample_seed": 2025210508,
+    "sample_rubric": "v1.2",
+    "sheets_ready": true,
+    "blank_form_ready": true,
+    "guide_ready": true,
+    "answers_in": [],
+    "done": false
+  },
+  "reread": {
+    "_설명": "방법 재현성. 성공 기준 3항의 이중 주석이 아니며 Kappa 로 보고하지 않는다.",
+    "n": 30,
+    "binary_kappa": 0.8,
+    "macro_kappa": 0.345,
+    "jaccard": 0.65,
+    "exact": 18,
+    "diff": [
+      {
+        "acn": "2019880",
+        "reread": [
+          "cabin_report",
+          "maintenance_action"
+        ],
+        "shipped": [],
+        "set": "cabin_fumes",
+        "reread_ko": [
+          "객실 승무원 보고",
+          "정비 조치·수리"
+        ],
+        "shipped_ko": []
+      },
+      {
+        "acn": "2020865",
+        "reread": [
+          "procedure_checklist"
+        ],
+        "shipped": [
+          "briefing_planning",
+          "maintenance_doc",
+          "procedure_checklist"
+        ],
+        "set": "mechanic",
+        "reread_ko": [
+          "절차·체크리스트 준수"
+        ],
+        "shipped_ko": [
+          "브리핑·사전 계획",
+          "정비 문서·MEL 확인",
+          "절차·체크리스트 준수"
+        ]
+      },
+      {
+        "acn": "2021961",
+        "reread": [
+          "aircraft_alert"
+        ],
+        "shipped": [
+          "aircraft_alert",
+          "ground_report"
+        ],
+        "set": "cabin_fumes",
+        "reread_ko": [
+          "항공기 경고 장치"
+        ],
+        "shipped_ko": [
+          "항공기 경고 장치",
+          "지상 요원·정비사 보고"
+        ]
+      },
+      {
+        "acn": "2030003",
+        "reread": [
+          "procedure_checklist"
+        ],
+        "shipped": [
+          "crew_crosscheck",
+          "scheduled_inspection"
+        ],
+        "set": "mechanic",
+        "reread_ko": [
+          "절차·체크리스트 준수"
+        ],
+        "shipped_ko": [
+          "승무원 교차 확인",
+          "정비 정기 점검"
+        ]
+      },
+      {
+        "acn": "2030501",
+        "reread": [],
+        "shipped": [
+          "scheduled_inspection"
+        ],
+        "set": "mechanic",
+        "reread_ko": [],
+        "shipped_ko": [
+          "정비 정기 점검"
+        ]
+      },
+      {
+        "acn": "2031952",
+        "reread": [
+          "crew_crosscheck"
+        ],
+        "shipped": [
+          "briefing_planning"
+        ],
+        "set": "cabin_fumes",
+        "reread_ko": [
+          "승무원 교차 확인"
+        ],
+        "shipped_ko": [
+          "브리핑·사전 계획"
+        ]
+      },
+      {
+        "acn": "2040479",
+        "reread": [
+          "briefing_planning",
+          "procedure_checklist"
+        ],
+        "shipped": [
+          "briefing_planning",
+          "crew_crosscheck",
+          "procedure_checklist"
+        ],
+        "set": "mechanic",
+        "reread_ko": [
+          "브리핑·사전 계획",
+          "절차·체크리스트 준수"
+        ],
+        "shipped_ko": [
+          "브리핑·사전 계획",
+          "승무원 교차 확인",
+          "절차·체크리스트 준수"
+        ]
+      },
+      {
+        "acn": "2044984",
+        "reread": [
+          "maintenance_doc"
+        ],
+        "shipped": [
+          "maintenance_action"
+        ],
+        "set": "cabin_fumes",
+        "reread_ko": [
+          "정비 문서·MEL 확인"
+        ],
+        "shipped_ko": [
+          "정비 조치·수리"
+        ]
+      },
+      {
+        "acn": "2050590",
+        "reread": [
+          "preflight_check"
+        ],
+        "shipped": [
+          "scheduled_inspection"
+        ],
+        "set": "mechanic",
+        "reread_ko": [
+          "출발 전 점검"
+        ],
+        "shipped_ko": [
+          "정비 정기 점검"
+        ]
+      },
+      {
+        "acn": "2059864",
+        "reread": [
+          "procedure_checklist"
+        ],
+        "shipped": [
+          "crew_crosscheck"
+        ],
+        "set": "mechanic",
+        "reread_ko": [
+          "절차·체크리스트 준수"
+        ],
+        "shipped_ko": [
+          "승무원 교차 확인"
+        ]
+      },
+      {
+        "acn": "2061958",
+        "reread": [
+          "company_consult"
+        ],
+        "shipped": [
+          "maintenance_doc"
+        ],
+        "set": "mechanic",
+        "reread_ko": [
+          "운항 관리 협의"
+        ],
+        "shipped_ko": [
+          "정비 문서·MEL 확인"
+        ]
+      },
+      {
+        "acn": "2090308",
+        "reread": [
+          "aircraft_alert"
+        ],
+        "shipped": [],
+        "set": "cabin_fumes",
+        "reread_ko": [
+          "항공기 경고 장치"
+        ],
+        "shipped_ko": []
+      }
+    ]
+  },
+  "crossset": {
+    "_설명": "같은 접수번호가 두 세트에 있어 생긴 재현성 쌍. 이중 주석이 아니다.",
+    "pairs": 15,
+    "items": {
+      "detectors": {
+        "label": "탐지 주체",
+        "jaccard": 0.7,
+        "exact": 7,
+        "exact_rate": 47
+      },
+      "threats": {
+        "label": "위협",
+        "jaccard": 0.9,
+        "exact": 12,
+        "exact_rate": 80
+      },
+      "barriers_worked": {
+        "label": "작동한 방어",
+        "jaccard": 0.487,
+        "exact": 1,
+        "exact_rate": 7
+      },
+      "barriers_breached": {
+        "label": "뚫린 방어",
+        "jaccard": 0.511,
+        "exact": 6,
+        "exact_rate": 40
+      },
+      "responses": {
+        "label": "대응 행동",
+        "jaccard": 0.333,
+        "exact": 5,
+        "exact_rate": 33
+      },
+      "outcomes": {
+        "label": "결과 상태",
+        "jaccard": 0.511,
+        "exact": 4,
+        "exact_rate": 27
+      }
+    },
+    "detail": [
+      {
+        "acn": "2018441",
+        "a_set": "cabin_fumes",
+        "b_set": "flt_attendant",
+        "a": [
+          "객실 승무원"
+        ],
+        "b": [
+          "객실 승무원"
+        ],
+        "same": true
+      },
+      {
+        "acn": "2028783",
+        "a_set": "cabin_fumes",
+        "b_set": "flt_attendant",
+        "a": [
+          "객실 승무원",
+          "지상 요원"
+        ],
+        "b": [
+          "객실 승무원",
+          "운항 승무원"
+        ],
+        "same": false
+      },
+      {
+        "acn": "2031952",
+        "a_set": "cabin_fumes",
+        "b_set": "flt_attendant",
+        "a": [
+          "객실 승무원",
+          "승객"
+        ],
+        "b": [
+          "객실 승무원",
+          "승객"
+        ],
+        "same": true
+      },
+      {
+        "acn": "2037917",
+        "a_set": "cabin_fumes",
+        "b_set": "flt_attendant",
+        "a": [
+          "객실 승무원"
+        ],
+        "b": [
+          "객실 승무원"
+        ],
+        "same": true
+      },
+      {
+        "acn": "2038292",
+        "a_set": "cabin_fumes",
+        "b_set": "flt_attendant",
+        "a": [
+          "객실 승무원"
+        ],
+        "b": [
+          "객실 승무원"
+        ],
+        "same": true
+      },
+      {
+        "acn": "2043691",
+        "a_set": "cabin_fumes",
+        "b_set": "flt_attendant",
+        "a": [
+          "객실 승무원",
+          "운항 승무원"
+        ],
+        "b": [
+          "객실 승무원",
+          "운항 승무원"
+        ],
+        "same": true
+      },
+      {
+        "acn": "2044984",
+        "a_set": "cabin_fumes",
+        "b_set": "flt_attendant",
+        "a": [
+          "객실 승무원",
+          "운항 승무원"
+        ],
+        "b": [
+          "운항 승무원"
+        ],
+        "same": false
+      },
+      {
+        "acn": "2059473",
+        "a_set": "cabin_fumes",
+        "b_set": "flt_attendant",
+        "a": [
+          "객실 승무원",
+          "그 밖의 사람",
+          "운항 승무원"
+        ],
+        "b": [
+          "객실 승무원"
+        ],
+        "same": false
+      },
+      {
+        "acn": "2063332",
+        "a_set": "crm",
+        "b_set": "rwy_incur",
+        "a": [
+          "운항 승무원"
+        ],
+        "b": [
+          "운항 승무원"
+        ],
+        "same": true
+      },
+      {
+        "acn": "2063521",
+        "a_set": "cabin_fumes",
+        "b_set": "flt_attendant",
+        "a": [
+          "객실 승무원",
+          "승객",
+          "운항 승무원"
+        ],
+        "b": [
+          "객실 승무원"
+        ],
+        "same": false
+      },
+      {
+        "acn": "2075712",
+        "a_set": "cabin_fumes",
+        "b_set": "flt_attendant",
+        "a": [
+          "객실 승무원",
+          "승객"
+        ],
+        "b": [
+          "객실 승무원",
+          "항공기 경고·표시 장치"
+        ],
+        "same": false
+      },
+      {
+        "acn": "2076233",
+        "a_set": "cabin_fumes",
+        "b_set": "crm",
+        "a": [
+          "객실 승무원",
+          "승객"
+        ],
+        "b": [
+          "객실 승무원"
+        ],
+        "same": false
+      },
+      {
+        "acn": "2081062",
+        "a_set": "cabin_fumes",
+        "b_set": "flt_attendant",
+        "a": [
+          "객실 승무원",
+          "운항 승무원"
+        ],
+        "b": [
+          "객실 승무원"
+        ],
+        "same": false
+      },
+      {
+        "acn": "2081885",
+        "a_set": "cabin_fumes",
+        "b_set": "flt_attendant",
+        "a": [
+          "객실 승무원",
+          "승객",
+          "운항 승무원"
+        ],
+        "b": [
+          "객실 승무원",
+          "승객"
+        ],
+        "same": false
+      },
+      {
+        "acn": "2094216",
+        "a_set": "cabin_fumes",
+        "b_set": "flt_attendant",
+        "a": [
+          "객실 승무원"
+        ],
+        "b": [
+          "객실 승무원"
+        ],
+        "same": true
+      }
+    ],
+    "barrier_instability": [
+      {
+        "label_ko": "승무원 교차 확인",
+        "one_side": 8,
+        "both": 7,
+        "observed": 15,
+        "unstable_rate": 53
+      },
+      {
+        "label_ko": "객실 승무원 보고",
+        "one_side": 5,
+        "both": 8,
+        "observed": 13,
+        "unstable_rate": 38
+      },
+      {
+        "label_ko": "운항 중단 판단",
+        "one_side": 2,
+        "both": 8,
+        "observed": 10,
+        "unstable_rate": 20
+      },
+      {
+        "label_ko": "승무원 수동 개입",
+        "one_side": 5,
+        "both": 3,
+        "observed": 8,
+        "unstable_rate": 62
+      },
+      {
+        "label_ko": "정비 조치·수리",
+        "one_side": 4,
+        "both": 4,
+        "observed": 8,
+        "unstable_rate": 50
+      },
+      {
+        "label_ko": "운항 관리 협의",
+        "one_side": 6,
+        "both": 1,
+        "observed": 7,
+        "unstable_rate": 86
+      },
+      {
+        "label_ko": "지상 요원·정비사 보고",
+        "one_side": 5,
+        "both": 1,
+        "observed": 6,
+        "unstable_rate": 83
+      },
+      {
+        "label_ko": "절차·체크리스트 준수",
+        "one_side": 3,
+        "both": 2,
+        "observed": 5,
+        "unstable_rate": 60
+      },
+      {
+        "label_ko": "비상 절차 수행",
+        "one_side": 4,
+        "both": 1,
+        "observed": 5,
+        "unstable_rate": 80
+      },
+      {
+        "label_ko": "정비 문서·MEL 확인",
+        "one_side": 4,
+        "both": 0,
+        "observed": 4,
+        "unstable_rate": 100
+      },
+      {
+        "label_ko": "브리핑·사전 계획",
+        "one_side": 1,
+        "both": 1,
+        "observed": 2,
+        "unstable_rate": 50
+      },
+      {
+        "label_ko": "정비 정기 점검",
+        "one_side": 2,
+        "both": 0,
+        "observed": 2,
+        "unstable_rate": 100
+      },
+      {
+        "label_ko": "항공기 경고 장치",
+        "one_side": 1,
+        "both": 0,
+        "observed": 1,
+        "unstable_rate": 100
+      },
+      {
+        "label_ko": "관제 감시·지시",
+        "one_side": 1,
+        "both": 0,
+        "observed": 1,
+        "unstable_rate": 100
+      },
+      {
+        "label_ko": "출발 전 점검",
+        "one_side": 0,
+        "both": 1,
+        "observed": 1,
+        "unstable_rate": 0
+      }
+    ],
+    "one_side_total": 51,
+    "both_total": 37
+  }
+}

@@ -32,6 +32,8 @@ export default function FindingsPage() {
   const b = getBarriers();
   const s = getScoring();
   const g = getGeneralization();
+  // 가장 덜 뚫린 층위. 예전에는 "복구 0%" 로 박아 두었는데 자료가 늘자 틀린 말이 됐다.
+  const least = b.layers.reduce((m, l) => (l.breach_rate < m.breach_rate ? l : m), b.layers[0]);
 
   return (
     <div className="space-y-10">
@@ -49,12 +51,16 @@ export default function FindingsPage() {
         <h2 className="font-semibold">한눈에</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            ["처리한 보고", `${b.reports}건`, `추출 항목 ${b.worked_total + b.breached_total}개`],
+            ["처리한 보고", `${b.reports}건`,
+             b.unique_reports && b.unique_reports !== b.reports
+               ? `원본 보고 ${b.unique_reports}건 · 방어 항목 ${b.worked_total + b.breached_total}개`
+               : `방어 항목 ${b.worked_total + b.breached_total}개`],
             ["뚫린 방어가 기록된 보고", `${b.breached_reports}건`, `${Math.round((b.breached_reports / b.reports) * 100)}%`],
             ["기관 답과 일치", `${s.match_rate}%`,
              s.hard ? `기준선 0%인 ${s.hard.n}건에서도 ${s.hard.match_rate}%` : `최빈값 기준선 ${s.baseline_rate}%`],
             g ? ["안 열어 본 자료에서", `${g.holdout.match_rate}%`, `${g.drop}%p만 하락`]
-              : ["예방 층위 뚫림", `${b.layers[0].breach_rate}%`, "복구 층위는 0%"],
+              : ["예방 층위 뚫림", `${b.layers[0].breach_rate}%`,
+                 `가장 낮은 ${least.layer} 층위는 ${least.breach_rate}%`],
           ].map(([k, v, sub]) => (
             <div key={k} className="rounded-md border hair px-3 py-2.5">
               <div className="text-xs text-slate-500">{k}</div>
@@ -68,12 +74,20 @@ export default function FindingsPage() {
             <li key={l.layer} className="grid grid-cols-[3rem_1fr_3.5rem] items-center gap-3">
               <span className="text-slate-700">{l.layer}</span>
               <span className="h-2.5 rounded-sm bg-slate-100">
-                <span className="bar block h-full rounded-sm bg-rose-400" style={{ width: `${l.breach_rate}%` }} />
+                <span className="bar block h-full rounded-sm bg-rose-500" style={{ width: `${l.breach_rate}%` }} />
               </span>
               <span className="text-right tabular-nums text-slate-500">뚫림 {l.breach_rate}%</span>
             </li>
           ))}
         </ul>
+        {b.overlap_acns?.length > 0 && (
+          <p className="mt-4 text-[13px] leading-relaxed text-slate-500">
+            처리 단위는 세트입니다. 접수번호 {b.overlap_acns.join(", ")}
+            {b.overlap_acns.length > 1 ? " 보고들은" : " 보고는"} 두 세트에 함께 들어 있어,
+            행으로는 {b.reports}건이지만 원본 보고로는 {b.unique_reports}건입니다.
+            아래 비율은 모두 {b.reports}개 행 기준이며, 겹친 보고는 두 번 셉니다.
+          </p>
+        )}
       </section>
 
       {f.findings.map((x, i) => (

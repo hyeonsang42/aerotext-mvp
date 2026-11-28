@@ -1,7 +1,7 @@
 {
   "_설명": "화면의 발견 사항 페이지에 쓰는 글. 모든 인용문은 10_build_web.py 가 해당 보고의 내러티브에 실제로 있는지 검사하고, 없으면 빌드를 중단한다.",
   "version": "v1",
-  "updated": "2026-09-28",
+  "updated": "2026-11-28",
   "findings": [
     {
       "id": "fuel-pump",
@@ -37,11 +37,11 @@
     },
     {
       "id": "maintenance-half",
-      "title": "정비 조치만 절반이 실패한다",
-      "lead": "방어 16종 가운데 정비 계열 셋만 뚫림 비율이 도드라진다. 정비 문서 확인 71%, 정기 점검 52%, 정비 조치 44%다. 나머지 방어는 대부분 10% 아래다.",
+      "title": "뚫림이 정비 계열 셋에 몰려 있다",
+      "lead": "방어 16종 가운데 정비 계열 셋만 뚫림 비율이 도드라진다. 정비 문서 확인 74%, 정기 점검 52%, 정비 조치 44%다. 네 번째로 높은 절차·체크리스트 준수가 36%이니 셋이 뚜렷이 앞선다. 자동화 방호 기능이 50%로 그 사이에 들어가지만 관측이 2번뿐이어서 비율로 읽지 않는다. 이 비율은 모두 사건 수 기준이다. 같은 방어가 한 보고에서 두 번 기록될 수 있어 보고 수로 세면 정비 문서 뚫림이 34번에서 32건으로 줄지만 세 방어의 순위는 바뀌지 않는다.",
       "body": [
         "실패의 모양도 한 갈래다. 필터만 갈고 화학 물질은 거르지 못했다. 열을 올려 냄새를 태우려다 악화시켰다. 재현되지 않는다며 이월 없이 닫았고 같은 기체에서 다시 났다.",
-        "이것이 예방 층위가 45%로 뚫리고 복구 층위가 0%로 버티는 이유다. 앞단이 무너져도 뒷단이 잡기 때문에 이 100건은 사고가 아니라 준사고로 끝났다."
+        "이것이 예방 층위가 45%로 뚫리고 해소 층위가 6%로 버티는 이유다. 복구 층위 22%는 정비 조치·수리 하나가 끌어올린 값이다. 앞단이 무너져도 뒷단이 잡기 때문에 이 150건은 사고가 아니라 준사고로 끝났다."
       ],
       "cases": [
         {
@@ -95,10 +95,10 @@
     {
       "id": "two-sides",
       "title": "같은 방어가 작동이면서 동시에 뚫렸다",
-      "lead": "객실 승무원 보고는 100건 중 30건에서 작동한 방어다. 그런데 한 보고에서는 같은 방어가 뚫린 방어이기도 하다.",
+      "lead": "객실 승무원 보고는 150건 중 36건에서 작동한 방어다. 그런데 한 보고에서는 같은 방어가 뚫린 방어이기도 하다.",
       "body": [
         "이륙 직후 여러 승무원이 동시에 인터폰을 잡는 바람에 회선이 막혀, 정작 기장이 필요한 정보를 받지 못했다. 알린 것은 작동했고 전달은 실패했다.",
-        "작동한 방어와 뚫린 방어에 같은 값 목록을 쓰기로 한 설계 결정이 여기서 값을 한다. 값이 달랐다면 이 보고는 두 개의 무관한 항목으로 흩어졌을 것이다. 16종 가운데 10종이 양쪽에 등장한다."
+        "작동한 방어와 뚫린 방어에 같은 값 목록을 쓰기로 한 설계 결정이 여기서 값을 한다. 값이 달랐다면 이 보고는 두 개의 무관한 항목으로 흩어졌을 것이다. 16종 가운데 13종이 한 보고 안에서 작동과 뚫림 양쪽에 함께 등장한다. 그런 보고가 43건이고, 그중 30건은 복원한 순서가 작동이 먼저였음을 말해 준다. 집계·검색 화면의 \"작동했다가 뚫린 보고 30건\"이 이 30건이다. 나머지 13건은 순서가 그렇게 놓이지 않아 양쪽에 있다는 사실만 남는다. 이 43건과 30건의 차이가 순서를 기록해서 얻은 몫이다."
       ],
       "cases": [
         {
@@ -114,6 +114,39 @@
           "quote": "the intercom was effectively blocked by multiple users so we could not communicate at a time when I needed specific information on the nature of the smoke",
           "note": "뚫린 쪽",
           "synopsis": "Air carrier Captain reported a blown pneumatic duct and bleed leak during takeoff which filled the passenger cabin with excessive noise and airborne particulates. Multiple flight attendants calling cockpit during event was distracting and created difficulty communicating with cabin crew on inter-phone to assess situation in cabin and to advise of planned return to field for an overweight landing aircraft."
+        }
+      ]
+    },
+    {
+      "id": "cross-check-overruled",
+      "title": "지적은 나왔는데 받아들여지지 않았다",
+      "lead": "승무원 교차 확인은 150건에서 109번 관측된 가장 흔한 방어이고, 그중 38번 뚫렸다. 같은 방어가 한 보고에서 두 번 작동할 수 있어 번과 건이 다르다 — 작동은 71번이지만 보고로는 66건이다. 승무원 협업 세트에서 뚫린 21건 가운데 14건은 같은 보고에서 작동으로도 기록돼 있다. 확인을 하지 않은 것이 아니라, 하고도 반영되지 않았다.",
+      "body": [
+        "부조종사가 이대로는 접근 경로를 잡지 못한다고 정확히 지적했으나 조종을 맡은 쪽이 잡을 것이라고 답했고, 항공기는 실제로 경로를 잡지 못했다. 교차 확인은 말이 나오는 것으로 끝나지 않는다. 받아들여져야 작동한다. 뚫린 쪽에 기록되는 것은 침묵보다 묵살인 경우가 많다.",
+        "이 자리를 받아 내는 것은 승무원 수동 개입이다. 150건에서 작동 60번 대 뚫림 1번으로, 관측이 20번 이상인 방어 가운데 뚫림 비율이 가장 낮다. 교차 확인이 뚫린 보고 38건 중 17건에서 수동 개입이 함께 작동했다. 다만 이것은 사람이 조종기를 직접 잡는 마지막 수단이고, 그 뒤에 받아 줄 방어는 없다.",
+        "한 가지는 밝혀 둔다. 같은 보고가 두 세트에 들어가 생긴 재현성 쌍 15개에서 승무원 교차 확인은 한쪽에만 적힌 경우가 8번, 양쪽에 적힌 경우가 7번이다. 16종 가운데 기재가 가장 흔들리는 값이다. 승무원이 서로 확인했다는 서술은 거의 모든 보고에 있어서 어디까지를 방어로 적을지가 적는 사람의 문턱에 달려 있기 때문이다. 그래서 위의 109번과 38번은 다른 수치보다 폭이 넓게 읽어야 한다. 다만 \"지적이 나왔는데 받아들여지지 않았다\" 는 모양 자체는 사례 셋의 원문에 그대로 적혀 있다."
+      ],
+      "cases": [
+        {
+          "set": "crm",
+          "acn": "2032687",
+          "quote": "I suggested that we would not capture lateral guidance this way but PF said we would.",
+          "note": "지적은 정확했다",
+          "synopsis": "ERJ175 flight crew reported lack of CRM to update FMS resulted in an unstable approach to a non standard go around. The flight crew experienced loss of situational awareness during the go around, a GPWS alert, flap over speed, and aircraft misconfiguration."
+        },
+        {
+          "set": "crm",
+          "acn": "2020758",
+          "quote": "There was confusion over who had the controls when Captain took the controls",
+          "note": "손으로 잡는 것조차 분명하지 않았다",
+          "synopsis": "Air carrier First Officer reported they descended 500 feet below glideslope and had a track heading deviation during approach. Reportedly, the FO did not enter the missed approach altitude at the right time and there was confusion over who had control of the aircraft during the event."
+        },
+        {
+          "set": "crm",
+          "acn": "1966378",
+          "quote": "PIC waited for correction, and then announced and took controls as the aircraft approached the side of the runway.",
+          "note": "마지막은 손이었다",
+          "synopsis": "Honda Jet PIC reported a loss of directional control during landing rollout when attempting to correct a center line drift after taking controls from the SIC. Ultimately the aircraft stopped on runway with only a left blown tire."
         }
       ]
     },
@@ -155,7 +188,7 @@
       "lead": "APU에 불이 붙었는데 조종실 경고는 하나도 뜨지 않았다. 탐지 경로는 바깥에서 들려온 고함이었다.",
       "body": [
         "자동화 방어가 뚫린 자리를 사람이 메운 경우다. 반대로 기체는 고장 메시지를 지상으로 보냈는데 조종실에는 뜨지 않아, 승무원이 도착한 뒤에야 알게 된 보고도 있다.",
-        "항공기 경고 장치는 100건에서 작동 15건 대 뚫림 4건이다. 자동화가 잡아 주는 경우가 훨씬 많지만, 뚫릴 때는 사람이 유일한 경로가 된다."
+        "항공기 경고 장치는 150건에서 작동 34번 대 뚫림 7번이다. 자동화가 잡아 주는 경우가 훨씬 많지만, 뚫릴 때는 사람이 유일한 경로가 된다."
       ],
       "cases": [
         {

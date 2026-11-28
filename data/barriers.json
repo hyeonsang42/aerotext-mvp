@@ -8,7 +8,10 @@
       "worked": 12,
       "breached": 34,
       "total": 46,
-      "breach_rate": 74
+      "breach_rate": 74,
+      "worked_in_reports": 12,
+      "breached_in_reports": 32,
+      "total_in_reports": 44
     },
     {
       "code": "scheduled_inspection",
@@ -18,7 +21,10 @@
       "worked": 13,
       "breached": 14,
       "total": 27,
-      "breach_rate": 52
+      "breach_rate": 52,
+      "worked_in_reports": 13,
+      "breached_in_reports": 14,
+      "total_in_reports": 27
     },
     {
       "code": "automation_protection",
@@ -28,7 +34,10 @@
       "worked": 1,
       "breached": 1,
       "total": 2,
-      "breach_rate": 50
+      "breach_rate": 50,
+      "worked_in_reports": 1,
+      "breached_in_reports": 1,
+      "total_in_reports": 2
     },
     {
       "code": "maintenance_action",
@@ -38,7 +47,10 @@
       "worked": 23,
       "breached": 18,
       "total": 41,
-      "breach_rate": 44
+      "breach_rate": 44,
+      "worked_in_reports": 22,
+      "breached_in_reports": 17,
+      "total_in_reports": 39
     },
     {
       "code": "procedure_checklist",
@@ -48,7 +60,10 @@
       "worked": 45,
       "breached": 25,
       "total": 70,
-      "breach_rate": 36
+      "breach_rate": 36,
+      "worked_in_reports": 45,
+      "breached_in_reports": 25,
+      "total_in_reports": 70
     },
     {
       "code": "atc_monitoring",
@@ -58,7 +73,10 @@
       "worked": 20,
       "breached": 11,
       "total": 31,
-      "breach_rate": 35
+      "breach_rate": 35,
+      "worked_in_reports": 20,
+      "breached_in_reports": 11,
+      "total_in_reports": 31
     },
     {
       "code": "crew_crosscheck",
@@ -68,7 +86,10 @@
       "worked": 71,
       "breached": 38,
       "total": 109,
-      "breach_rate": 35
+      "breach_rate": 35,
+      "worked_in_reports": 66,
+      "breached_in_reports": 38,
+      "total_in_reports": 104
     },
     {
       "code": "briefing_planning",
@@ -78,7 +99,10 @@
       "worked": 34,
       "breached": 17,
       "total": 51,
-      "breach_rate": 33
+      "breach_rate": 33,
+      "worked_in_reports": 33,
+      "breached_in_reports": 17,
+      "total_in_reports": 50
     },
     {
       "code": "preflight_check",
@@ -88,7 +112,10 @@
       "worked": 14,
       "breached": 5,
       "total": 19,
-      "breach_rate": 26
+      "breach_rate": 26,
+      "worked_in_reports": 14,
+      "breached_in_reports": 5,
+      "total_in_reports": 19
     },
     {
       "code": "aircraft_alert",
@@ -98,7 +125,10 @@
       "worked": 34,
       "breached": 7,
       "total": 41,
-      "breach_rate": 17
+      "breach_rate": 17,
+      "worked_in_reports": 34,
+      "breached_in_reports": 7,
+      "total_in_reports": 41
     },
     {
       "code": "ground_report",
@@ -108,7 +138,10 @@
       "worked": 33,
       "breached": 5,
       "total": 38,
-      "breach_rate": 13
+      "breach_rate": 13,
+      "worked_in_reports": 32,
+      "breached_in_reports": 5,
+      "total_in_reports": 37
     },
     {
       "code": "company_consult",
@@ -118,7 +151,10 @@
       "worked": 39,
       "breached": 4,
       "total": 43,
-      "breach_rate": 9
+      "breach_rate": 9,
+      "worked_in_reports": 38,
+      "breached_in_reports": 4,
+      "total_in_reports": 42
     },
     {
       "code": "cabin_report",
@@ -128,7 +164,10 @@
       "worked": 36,
       "breached": 3,
       "total": 39,
-      "breach_rate": 8
+      "breach_rate": 8,
+      "worked_in_reports": 36,
+      "breached_in_reports": 3,
+      "total_in_reports": 39
     },
     {
       "code": "emergency_procedure",
@@ -138,7 +177,10 @@
       "worked": 29,
       "breached": 2,
       "total": 31,
-      "breach_rate": 6
+      "breach_rate": 6,
+      "worked_in_reports": 28,
+      "breached_in_reports": 2,
+      "total_in_reports": 30
     },
     {
       "code": "manual_intervention",
@@ -148,7 +190,10 @@
       "worked": 60,
       "breached": 1,
       "total": 61,
-      "breach_rate": 2
+      "breach_rate": 2,
+      "worked_in_reports": 59,
+      "breached_in_reports": 1,
+      "total_in_reports": 60
     },
     {
       "code": "stop_operation",
@@ -158,7 +203,10 @@
       "worked": 19,
       "breached": 0,
       "total": 19,
-      "breach_rate": 0
+      "breach_rate": 0,
+      "worked_in_reports": 18,
+      "breached_in_reports": 0,
+      "total_in_reports": 18
     }
   ],
   "layers": [
@@ -261,5 +309,13 @@
   "breached_total": 185,
   "breached_reports": 111,
   "reports": 150,
+  "unique_reports": 149,
+  "overlap_acns": [
+    "2076233"
+  ],
+  "worked_total_in_reports": 471,
+  "breached_total_in_reports": 182,
+  "repeat_cases": 15,
+  "repeat_reports": 12,
   "note": "뚫린 방어와 발생 순서는 대조할 코딩 필드가 없어 자동 채점되지 않는다. 이중 주석(DR-05)으로 검증한다."
 }

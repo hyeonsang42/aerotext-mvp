@@ -36,14 +36,15 @@ export default function SetPage({ params }) {
 
       <section className="overflow-x-auto card">
         <table className="w-full text-left text-[13px]">
+          <caption className="sr-only">이 세트의 보고 목록. 접수번호, 요약, 추출한 방어 수</caption>
           <thead className="thead border-b border-slate-900/10 text-xs">
             <tr>
-              <th className="px-4 py-2 font-medium">접수번호</th>
-              <th className="px-4 py-2 font-medium">요약</th>
-              <th className="px-4 py-2 font-medium">위협</th>
-              <th className="px-4 py-2 font-medium">탐지 주체</th>
-              <th className="px-4 py-2 text-center font-medium">방어</th>
-              <th className="px-4 py-2 text-center font-medium">대조</th>
+              <th scope="col" className="px-4 py-2 font-medium">접수번호</th>
+              <th scope="col" className="px-4 py-2 font-medium">요약</th>
+              <th scope="col" className="px-4 py-2 font-medium">위협</th>
+              <th scope="col" className="px-4 py-2 font-medium">탐지 주체</th>
+              <th scope="col" className="px-4 py-2 text-center font-medium">방어</th>
+              <th scope="col" className="px-4 py-2 text-center font-medium">대조</th>
             </tr>
           </thead>
           <tbody>

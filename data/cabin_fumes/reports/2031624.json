@@ -191,7 +191,9 @@
         "Detector.Person",
         "Detector.Automation"
       ],
-      "scoring": "자동 채점"
+      "scoring": "자동 채점",
+      "truth_person": false,
+      "truth_auto": false
     },
     "response": {
       "status": "일치",

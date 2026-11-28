@@ -1,4 +1,6 @@
 import { getAll, getFacets, getBarriers, getCatch, getContext } from "@/lib/data";
+import { setKo } from "@/lib/labels";
+import { BreachFunnel, CatchByLayer } from "@/app/Flow";
 import Explorer from "@/app/Explorer";
 
 
@@ -12,6 +14,12 @@ import Explorer from "@/app/Explorer";
 function Context({ c }) {
   if (!c) return null;
   const MIN = 8;   // 이보다 적은 건수는 비율을 싣지 않는다
+  // 아래 문장의 수치는 모두 데이터에서 읽는다. 예전에는 손으로 적어 두었는데
+  // "8개월, 월당 20건" 처럼 실제와 다른 값이 남아 있었다.
+  const cf = c.confound;
+  const sp = c.span;
+  const tod = (c.fields.find((f) => f.key === "tod")?.values || []).filter((v) => v.n >= MIN);
+  const ym = (s) => (s && s.length === 6 ? `${s.slice(0, 4)}년 ${+s.slice(4)}월` : s);
   return (
     <section className="card p-5">
       <h2 className="text-base font-bold">언제·어디서 뚫렸는가 <span className="font-normal text-[13px] text-slate-500">(기관이 적어 둔 칸)</span></h2>
@@ -43,7 +51,7 @@ function Context({ c }) {
                   <li key={v.value} className="grid grid-cols-[5.5rem_1fr_5.5rem] items-center gap-2">
                     <span className="truncate text-slate-700">{v.value}</span>
                     <span className="h-3 rounded-sm bg-slate-100">
-                      <span className="bar block h-full rounded-sm bg-rose-400"
+                      <span className="bar block h-full rounded-sm bg-rose-500"
                             style={{ width: `${(v.rate / max) * 100}%` }} />
                     </span>
                     <span className="text-right tabular-nums text-slate-500">
@@ -62,18 +70,30 @@ function Context({ c }) {
         })}
       </div>
 
-      <div className="mt-5 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-[13px] leading-relaxed text-amber-900">
-        <b>이 표를 단독으로 읽으면 안 됩니다.</b> 상황 정보가 세트와 섞여 있습니다.
-        보기를 들면 주기 중 보고 53건 가운데 72%가 정비 작업 세트이고,
-        그 세트 자체의 뚫림 비율이 88%입니다. 그래서 <b>주기 중이라서 높은 것인지
-        정비 작업 보고라서 높은 것인지 지금 자료로는 가를 수 없습니다.</b>
-        단계 효과를 보려면 세트를 고정하고 비교해야 하는데 세트당 건수가 모자랍니다.
-      </div>
+      {cf && (
+        <div className="mt-5 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-[13px] leading-relaxed text-amber-900">
+          <b>이 표를 단독으로 읽으면 안 됩니다.</b> 상황 정보가 세트와 섞여 있습니다.
+          보기를 들면 {cf.value} 보고 {cf.n}건 가운데 {cf.share}%가 {setKo(cf.set)} 세트이고,
+          그 세트 자체의 뚫림 비율이 {cf.set_rate}%입니다. 그래서 <b>{cf.value}이라서 높은 것인지
+          {" "}{setKo(cf.set)} 보고라서 높은 것인지 지금 자료로는 가를 수 없습니다.</b>
+          단계 효과를 보려면 세트를 고정하고 비교해야 하는데 세트당 건수가 모자랍니다.
+        </div>
+      )}
 
       <p className="mt-3 text-xs leading-relaxed text-slate-500">
-        시간대별 뚫림은 68~76%로 네 구간이 비슷합니다. 시간대에 따른 차이는 보이지 않습니다.
-        월별 추세는 내지 않았습니다. 150건이 8개월에 걸쳐 있어 월당 20건 안팎이라
-        추세라고 부를 수 있는 양이 아닙니다.
+        {tod.length > 1 && (
+          <>
+            시간대별 뚫림은 {Math.min(...tod.map((v) => v.rate))}~{Math.max(...tod.map((v) => v.rate))}%로
+            {" "}{tod.length}개 구간이 비슷합니다. 시간대에 따른 차이는 보이지 않습니다.{" "}
+          </>
+        )}
+        {sp && (
+          <>
+            월별 추세는 내지 않았습니다. {c.reports}건이 {ym(sp.first)}부터 {ym(sp.last)}까지
+            {" "}{sp.months}개월에 걸쳐 있고 월당 평균 {sp.per_month_avg}건
+            ({sp.per_month_min}~{sp.per_month_max}건)이라 추세라고 부를 수 있는 양이 아닙니다.{" "}
+          </>
+        )}
         왼쪽 조건에서 <b>비행 단계</b>, <b>시간대</b> 로 걸러 사례를 볼 수 있습니다.
       </p>
     </section>
@@ -87,7 +107,7 @@ function Context({ c }) {
    이 구역은 그 구분으로만 낼 수 있는 집계다. */
 function Catch({ c }) {
   if (!c) return null;
-  const max = Math.max(...c.prevention_by_layer.map((x) => x.n), 1);
+  const ORDER = ["예방", "탐지", "해소", "복구"];
   return (
     <section className="card p-5">
       <h2 className="text-base font-bold">뚫린 뒤 무엇이 받아냈는가</h2>
@@ -96,19 +116,13 @@ function Catch({ c }) {
         첫 뚫림보다 <b>뒤에</b> 작동한 방어만 셉니다. 발생 순서를 함께 기록하지 않으면 낼 수 없는 집계입니다.
       </p>
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-3">
-        {[
-          [`${c.breached_reports}건`, "뚫린 방어가 기록된 보고", `전체 ${c.reports}건 중`],
-          [`${c.caught_rate}%`, "그 뒤에 받아낸 방어가 있음", `${c.caught}/${c.breached_reports}건`],
-          [`${c.not_caught}건`, "그 뒤에 받아낸 방어가 없음", "원문에 이후 서술이 없는 경우 포함"],
-        ].map(([num, k, sub]) => (
-          <div key={k} className="rounded-md border hair px-3.5 py-3">
-            <div className="stat text-2xl font-bold">{num}</div>
-            <div className="mt-0.5 text-[13px] font-semibold text-slate-700">{k}</div>
-            <div className="mt-0.5 text-xs leading-relaxed text-slate-500">{sub}</div>
-          </div>
-        ))}
-      </div>
+      <BreachFunnel c={c} />
+
+      <CatchByLayer
+        rows={c.by_layer} scale={c.caught} order={ORDER}
+        label={`받아낸 보고 ${c.caught}건에서 어느 층위가 받아냈는가`}
+        note={`첫 뚫림 뒤에 작동한 방어의 층위입니다. 예방 층위가 여기 나오는 것은 첫 뚫림 뒤에 또 다른 예방 방어가 작동한 경우입니다.`}
+      />
 
       <div className="mt-5 rounded-md border border-slate-200 bg-slate-50 p-4">
         <h3 className="text-[13px] font-semibold text-slate-700">
@@ -118,18 +132,11 @@ function Catch({ c }) {
           예방 층위가 뚫린 보고 {c.prevention_breached}건 가운데{" "}
           <b>{c.prevention_caught}건({c.prevention_caught_rate}%)</b> 에서 그 뒤에 다른 방어가 작동했습니다.
         </p>
-        <ul className="mt-3 space-y-1.5 text-[13px]">
-          {c.prevention_by_layer.map((x) => (
-            <li key={x.layer} className="grid grid-cols-[3rem_1fr_3rem] items-center gap-2">
-              <span className="text-slate-700">{x.layer}</span>
-              <span className="h-3 rounded-sm bg-white">
-                <span className="bar block h-full rounded-sm bg-emerald-400"
-                      style={{ width: `${(x.n / max) * 100}%` }} />
-              </span>
-              <span className="text-right tabular-nums text-slate-500">{x.n}건</span>
-            </li>
-          ))}
-        </ul>
+        <CatchByLayer
+          rows={c.prevention_by_layer} scale={c.prevention_caught} order={ORDER}
+          label={`그 ${c.prevention_caught}건에서 받아낸 층위`}
+          note="예방이 뚫린 보고만 따로 본 것입니다."
+        />
       </div>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -177,7 +184,13 @@ function Catch({ c }) {
 
 /** SCR-04 집계·조건 검색 */
 export default function AnalysisPage() {
-  const rows = getAll();
+  // Explorer 는 브라우저에서 도는 부품이라 여기서 넘긴 행이 그대로 HTML 에 직렬화된다.
+  // 전체 27개 칸을 넘기면 집계 화면 하나가 436KB 가 된다. 실제로 쓰는 칸만 골라 넘긴다.
+  // 칸을 더 쓰게 되면 이 목록에 더해야 한다.
+  const KEEP = ["acn", "report_id", "set", "synopsis", "threats", "detectors", "worked",
+                "breached", "outcomes", "phase", "tod", "flip", "caught_layers",
+                "first_detector_kind", "last_line", "n_breached", "detector_status"];
+  const rows = getAll().map((r) => Object.fromEntries(KEEP.map((k) => [k, r[k]])));
   const facets = getFacets();
   const b = getBarriers();
   const c = getCatch();

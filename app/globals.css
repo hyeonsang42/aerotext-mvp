@@ -17,7 +17,10 @@
   /* 방어 층위 */
   --layer-prevent: #d97706;
   --layer-detect: #2563eb;
-  --layer-resolve: #6366f1;
+  /* 해소는 #6366f1 이었다. 탐지 #2563eb 와 색각 이상에서 dE 1.9, 정상 시력에서도 6.6 으로
+     하한 15 에 못 미쳐 구분이 되지 않았다. dataviz 검증기로 확인하고 교체했다.
+     현재 네 색은 all-pairs 정상 시력 16.0 통과. 색각 분리 7.9 는 라벨을 함께 달아 보완한다. */
+  --layer-resolve: #e87ba4;
   --layer-recover: #059669;
 
   --hair: rgb(11 23 40 / 0.08);

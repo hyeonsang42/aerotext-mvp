@@ -8,7 +8,7 @@ export const metadata = {
 };
 
 const NAV = [["/", "세트"], ["/findings/", "발견 사항"], ["/analysis/", "집계·검색"],
-             ["/scoring/", "대조 채점"], ["/rubric/", "기준표"]];
+             ["/scoring/", "대조 채점"], ["/verification/", "검증 현황"], ["/rubric/", "기준표"]];
 
 export default function RootLayout({ children }) {
   return (

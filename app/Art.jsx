@@ -4,12 +4,12 @@
  * (문제정의서 15항). 출판 시 "직접 제작"으로 기록한다.
  */
 
-const LAYER_COLOR = {
-  예방: { fill: "#fde68a", stroke: "#d97706" },
-  탐지: { fill: "#bfdbfe", stroke: "#2563eb" },
-  해소: { fill: "#c7d2fe", stroke: "#4f46e5" },
-  복구: { fill: "#bbf7d0", stroke: "#059669" },
-};
+import { LAYER_HEX, LAYER_TINT, LAYER_ORDER } from "@/lib/layers";
+
+// 색과 순서는 lib/layers.js 한 곳에서만 정한다. 넓은 면은 연한 짝, 윤곽선은 본색
+const LAYER_COLOR = Object.fromEntries(
+  LAYER_ORDER.map((l) => [l, { fill: LAYER_TINT[l], stroke: LAYER_HEX[l] }])
+);
 
 /** 방어 층위 그림. 구멍 크기가 실제 뚫림 비율에 비례한다. */
 export function DefenseLayers({ layers }) {
@@ -85,8 +85,8 @@ export function BarrierBars({ barriers }) {
         <li key={b.code} className="grid grid-cols-[9.5rem_1fr_3.5rem] items-center gap-3 text-[13px]">
           <span className="truncate text-slate-700" title={`${b.layer}·${b.agent}`}>{b.label_ko}</span>
           <span className="flex h-4 overflow-hidden rounded-sm bg-slate-100">
-            <span className="h-full bg-emerald-500/80" style={{ width: `${(b.worked / max) * 100}%` }} title={`작동 ${b.worked}`} />
-            <span className="h-full bg-rose-500/80" style={{ width: `${(b.breached / max) * 100}%` }} title={`뚫림 ${b.breached}`} />
+            <span className="h-full bg-emerald-500/80" style={{ width: `${(b.worked / max) * 100}%` }} title={`작동 ${b.worked}번`} />
+            <span className="h-full bg-rose-500/80" style={{ width: `${(b.breached / max) * 100}%` }} title={`뚫림 ${b.breached}번`} />
           </span>
           <span className="text-right tabular-nums text-slate-500">
             {b.worked}/<span className={b.breached ? "font-semibold text-rose-700" : ""}>{b.breached}</span>

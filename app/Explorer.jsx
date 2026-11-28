@@ -5,6 +5,7 @@ import { SET_KO } from "@/lib/sets";
 import { useMemo, useState } from "react";
 import Network from "@/app/Network";
 import WhatIf from "@/app/WhatIf";
+import { LAYER_BG } from "@/lib/layers";
 
 const FACETS = [
   { key: "set", label: "세트", field: "set" },
@@ -23,9 +24,8 @@ const FACETS = [
   { key: "tod", label: "시간대 (기관 코딩)", field: "tod" },
 ];
 
-const LAYER_COLOR = {
-  예방: "bg-amber-400", 탐지: "bg-blue-400", 해소: "bg-indigo-400", 복구: "bg-emerald-400",
-};
+// 층위 점. 색만으로 식별하게 두지 않는다 (Bar 가 층위 이름을 글자로도 싣는다)
+const LAYER_COLOR = LAYER_BG;
 
 function has(row, field, value) {
   const v = row[field];
@@ -43,7 +43,14 @@ function Bar({ label, worked, breached, total, max, layer, onPick }) {
   return (
     <li className="grid grid-cols-[9.5rem_1fr_4rem] items-center gap-3 text-[13px]">
       <button onClick={onPick} className="truncate text-left text-slate-700 hover:text-blue-700 hover:underline" title="이 방어로 걸러 보기">
-        {layer && <span className={`mr-1.5 inline-block h-2 w-2 rounded-full align-middle ${LAYER_COLOR[layer]}`} />}
+        {layer && (
+          <>
+            <span aria-hidden="true"
+                  className={`mr-1.5 inline-block h-2 w-2 rounded-full align-middle ${LAYER_COLOR[layer]}`} />
+            {/* 점 색만으로 층위를 알게 두지 않는다. 색각 이상과 흑백 인쇄에서도 읽혀야 한다 */}
+            <span className="mr-1 text-[10px] font-medium text-slate-500">{layer}</span>
+          </>
+        )}
         {label}
       </button>
       <span className="flex h-4 overflow-hidden rounded-sm bg-slate-100">
@@ -213,7 +220,7 @@ export default function Explorer({ rows, facets, layers }) {
                   <span className="tabular-nums text-slate-400">{i + 1}</span>
                   <span className="truncate text-slate-700">{k}</span>
                   <span className="h-3 rounded-sm bg-slate-100">
-                    <span className="bar block h-full rounded-sm bg-indigo-400"
+                    <span className="bar block h-full rounded-sm bg-[#059669]"
                           style={{ width: `${(n / lastLines[0][1]) * 100}%` }} />
                   </span>
                   <span className="text-right tabular-nums text-slate-500">{n}</span>
@@ -235,7 +242,10 @@ export default function Explorer({ rows, facets, layers }) {
               ))}
             </div>
           </div>
-          <p className="mt-1 text-[13px] text-slate-600">방어 이름을 누르면 그 방어가 나온 보고만 걸러집니다.</p>
+          <p className="mt-1 text-[13px] text-slate-600">
+            방어 이름을 누르면 그 방어가 나온 보고만 걸러집니다.
+            오른쪽 수는 <b>작동/뚫림 사건 수</b>입니다. 같은 방어가 한 보고에서 두 번 작동하면 두 번 셉니다.
+          </p>
           {agg.length === 0 ? (
             <p className="mt-4 text-[13px] text-slate-500">조건에 맞는 보고가 없습니다.</p>
           ) : (
@@ -256,12 +266,13 @@ export default function Explorer({ rows, facets, layers }) {
           </div>
           <div className="max-h-[40rem] overflow-y-auto">
             <table className="w-full text-left text-[13px]">
+          <caption className="sr-only">걸러낸 보고 목록. 접수번호, 요약, 뚫린 방어, 기관 코딩 대조 결과</caption>
               <thead className="sticky top-0 thead border-b border-slate-900/10 text-xs">
                 <tr>
-                  <th className="px-4 py-2 font-medium">접수번호</th>
-                  <th className="px-4 py-2 font-medium">요약</th>
-                  <th className="px-4 py-2 font-medium">뚫린 방어</th>
-                  <th className="px-4 py-2 text-center font-medium">대조</th>
+                  <th scope="col" className="px-4 py-2 font-medium">접수번호</th>
+                  <th scope="col" className="px-4 py-2 font-medium">요약</th>
+                  <th scope="col" className="px-4 py-2 font-medium">뚫린 방어</th>
+                  <th scope="col" className="px-4 py-2 text-center font-medium">대조</th>
                 </tr>
               </thead>
               <tbody>

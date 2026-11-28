@@ -185,5 +185,22 @@
         }
       ]
     }
-  ]
+  ],
+  "span": {
+    "months": 21,
+    "first": "202202",
+    "last": "202405",
+    "per_month_avg": 7.1,
+    "per_month_min": 1,
+    "per_month_max": 19
+  },
+  "confound": {
+    "field": "비행 단계",
+    "value": "주기 중",
+    "n": 53,
+    "rate": 87,
+    "set": "mechanic",
+    "share": 72,
+    "set_rate": 88
+  }
 }

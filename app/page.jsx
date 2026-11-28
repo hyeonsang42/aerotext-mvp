@@ -21,6 +21,8 @@ export default function Home() {
   const oko = getCodingOverlapKo();
   const total = sets.reduce((a, x) => a + x.records, 0);
   const items = sets.reduce((a, x) => a + x.items, 0);
+  // 같은 접수번호가 두 세트에 들어간 경우. 행 수와 원본 보고 수가 다르다는 사실을 밝힌다.
+  const ovAcns = b.overlap_acns || [];
 
   return (
     <div className="space-y-10">
@@ -43,7 +45,7 @@ export default function Home() {
             {
               n: `${b.layers[0].breach_rate}%`,
               k: "예방 층위 뚫림",
-              d: `뚫린 방어 ${b.breached_total}건 중 ${b.layers[0].breached}건. 가장 앞단이 가장 자주 뚫린다`,
+              d: `뚫린 방어 ${b.breached_total}번 중 ${b.layers[0].breached}번. 가장 앞단이 가장 자주 뚫린다`,
             },
             {
               n: `${s.match_rate}%`,
@@ -159,6 +161,13 @@ export default function Home() {
         <p className="mt-1 text-sm text-slate-600">
           세트를 고르면 보고서 목록과 보고서별 방어 시퀀스를 볼 수 있습니다. 현재 {sets.length}개 세트{" "}
           {total}건, 추출 항목 {items}개.
+          {ovAcns.length > 0 && (
+            <>
+              {" "}처리 단위가 세트여서 접수번호 {ovAcns.join(", ")}
+              {ovAcns.length > 1 ? " 보고들은" : " 보고는"} 두 세트에 함께 들어 있습니다.
+              원본 보고로는 {b.unique_reports}건입니다.
+            </>
+          )}
         </p>
         <a href={url(`/set/${LEAD.set}/report/${LEAD.acn}/`)}
            className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-[var(--accent)]/25 bg-[var(--accent-soft)] px-5 py-3.5 transition hover:border-[var(--accent)]/60">

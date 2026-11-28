@@ -90,12 +90,13 @@ export default function ReportPage({ params }) {
           씁니다. 뚫린 방어와 발생 순서는 대조할 코딩 필드가 없어 이중 주석으로 검증합니다.
         </p>
         <table className="mt-4 w-full text-left text-[13px]">
+          <caption className="sr-only">이 보고의 기관 코딩 칸과 추출 값 대조</caption>
           <thead className="border-b border-slate-200 text-xs text-slate-500">
             <tr>
-              <th className="py-2 pr-4 font-medium">항목</th>
-              <th className="py-2 pr-4 font-medium">기관 코딩</th>
-              <th className="py-2 pr-4 font-medium">추출값</th>
-              <th className="py-2 font-medium">결과</th>
+              <th scope="col" className="py-2 pr-4 font-medium">항목</th>
+              <th scope="col" className="py-2 pr-4 font-medium">기관 코딩</th>
+              <th scope="col" className="py-2 pr-4 font-medium">추출값</th>
+              <th scope="col" className="py-2 font-medium">결과</th>
             </tr>
           </thead>
           <tbody>
