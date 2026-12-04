@@ -190,6 +190,8 @@
     "months": 21,
     "first": "202202",
     "last": "202405",
+    "calendar_months": 28,
+    "empty_months": 7,
     "per_month_avg": 7.1,
     "per_month_min": 1,
     "per_month_max": 19

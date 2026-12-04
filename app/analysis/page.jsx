@@ -89,9 +89,11 @@ function Context({ c }) {
         )}
         {sp && (
           <>
-            월별 추세는 내지 않았습니다. {c.reports}건이 {ym(sp.first)}부터 {ym(sp.last)}까지
-            {" "}{sp.months}개월에 걸쳐 있고 월당 평균 {sp.per_month_avg}건
-            ({sp.per_month_min}~{sp.per_month_max}건)이라 추세라고 부를 수 있는 양이 아닙니다.{" "}
+            월별 추세는 내지 않았습니다. {c.reports}건이 걸친 구간은 {ym(sp.first)}부터
+            {" "}{ym(sp.last)}까지 {sp.calendar_months}개월인데, 그중 자료가 있는 달은
+            {" "}<b>{sp.months}개월</b>이고 {sp.empty_months}개월은 비어 있습니다. 자료가 있는 달만 쳐도
+            {" "}평균 {sp.per_month_avg}건({sp.per_month_min}~{sp.per_month_max}건)이라
+            {" "}추세라고 부를 수 있는 양이 아닙니다.{" "}
           </>
         )}
         왼쪽 조건에서 <b>비행 단계</b>, <b>시간대</b> 로 걸러 사례를 볼 수 있습니다.
