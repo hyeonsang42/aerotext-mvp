@@ -4,19 +4,20 @@
     "holdout": false,
     "sets": [
       "cabin_fumes",
+      "crm",
       "mechanic"
     ],
     "combined": {
       "match_rate": 50,
-      "baseline_rate": 41,
-      "gain": 9,
-      "avg_predicted": 0.93,
-      "scored": 98,
-      "matched": 49,
-      "empty": 29,
-      "total": 100,
-      "answered": 69,
-      "answered_rate": 71
+      "baseline_rate": 53,
+      "gain": -3,
+      "avg_predicted": 0.99,
+      "scored": 147,
+      "matched": 74,
+      "empty": 36,
+      "total": 150,
+      "answered": 111,
+      "answered_rate": 67
     },
     "cabin_fumes": {
       "match_rate": 73,
@@ -29,6 +30,18 @@
       "total": 50,
       "answered": 47,
       "answered_rate": 74
+    },
+    "crm": {
+      "match_rate": 51,
+      "baseline_rate": 78,
+      "gain": -27,
+      "avg_predicted": 1.1,
+      "scored": 49,
+      "matched": 25,
+      "empty": 7,
+      "total": 50,
+      "answered": 42,
+      "answered_rate": 60
     },
     "mechanic": {
       "match_rate": 28,
@@ -45,23 +58,23 @@
     "vs_llm": {
       "rule": {
         "match_rate": 50,
-        "baseline_rate": 41,
-        "gain": 9,
-        "avg_predicted": 0.93,
-        "scored": 98,
-        "matched": 49,
-        "empty": 29,
-        "total": 100,
-        "answered": 69,
-        "answered_rate": 71
+        "baseline_rate": 53,
+        "gain": -3,
+        "avg_predicted": 0.99,
+        "scored": 147,
+        "matched": 74,
+        "empty": 36,
+        "total": 150,
+        "answered": 111,
+        "answered_rate": 67
       },
       "llm": {
-        "match_rate": 86,
-        "baseline_rate": 41,
-        "gain": 45,
-        "avg_predicted": 1.39
+        "match_rate": 89,
+        "baseline_rate": 53,
+        "gain": 36,
+        "avg_predicted": 1.49
       },
-      "match_rate_gain": 36
+      "match_rate_gain": 39
     }
   },
   "holdout": {
